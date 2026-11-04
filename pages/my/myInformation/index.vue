@@ -11,7 +11,7 @@
             mode="aspectFill"
           ></image>
           <view class="avatar-mask">
-            <uni-icons type="camera" size="24" color="#fff"></uni-icons>
+            <u-icon name="camera" size="24" color="#fff"></u-icon>
           </view>
         </button>
       </view>
@@ -34,7 +34,7 @@
         <picker mode="selector" :range="genderOptions" @change="onGenderChange">
           <view class="info-value">
             {{ userInfo.gender || '请选择性别' }}
-            <uni-icons type="right" size="16" color="#999"></uni-icons>
+            <u-icon name="arrow-right" size="16" color="#999"></u-icon>
           </view>
         </picker>
       </view>

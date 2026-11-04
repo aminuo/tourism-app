@@ -18,8 +18,8 @@
         </view>
         <!-- 右侧：收藏图标 -->
         <view class="icon-right">
-          <uni-icons
-            :type="isFavorite ? 'heart-filled' : 'heart'"
+          <u-icon
+            :name="isFavorite ? 'heart-fill' : 'heart'"
             :color="isFavorite ? '#ff4d4f' : '#999'"
             size="30"
             @click="handleFavorite"
