@@ -2,8 +2,8 @@
   <view class="content">
     <view class="topBox">
       <view class="setbox">
-        <uni-icons type="gear" size="30" color="#fff"></uni-icons>
-        <uni-icons type="chat" size="30" color="#fff"></uni-icons>
+        <u-icon name="setting" size="30" color="#fff"></u-icon>
+        <u-icon name="chat" size="30" color="#fff" style="margin-left: 20rpx;"></u-icon>
       </view>
       <view class="users" @click="setFun">
         <view class="u-top">
@@ -40,44 +40,13 @@
     </view>
     <view class="listBox">
       <view class="lists">
-        <uni-list>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon1"
-            showArrow
-            title="个人信息"
-            clickable
-            @click="goToMyInformation"
-          ></uni-list-item>
-          <uni-list-item
-            thumb="/static/my/footprints.png"
-            thumb-size="44"
-            showArrow
-            title="旅游足迹"
-            clickable
-          ></uni-list-item>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon3"
-            showArrow
-            title="我的评价"
-            clickable
-          ></uni-list-item>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon4"
-            showArrow
-            title="我的邮件"
-            clickable
-          ></uni-list-item>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon5"
-            showArrow
-            title="分享有礼"
-            clickable
-          ></uni-list-item>
-        </uni-list>
+        <u-cell-group>
+          <u-cell title="个人信息" icon="account" isLink clickable @click="goToMyInformation"></u-cell>
+          <u-cell title="旅游足迹" icon="/static/my/footprints.png" isLink clickable></u-cell>
+          <u-cell title="我的评价" icon="star" isLink clickable></u-cell>
+          <u-cell title="我的邮件" icon="email" isLink clickable></u-cell>
+          <u-cell title="分享有礼" icon="gift" isLink clickable></u-cell>
+        </u-cell-group>
       </view>
     </view>
     <up-popup closeable @close="close" :show="show" round="20">
@@ -116,33 +85,6 @@ onShow(async () => {
     userInfo.avatarUrl = avatarUrl;
     userInfo.nickName = nickName;
   }
-});
-
-const extraIcon1 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'auth',
-});
-const extraIcon2 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'cart',
-});
-const extraIcon3 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'chatboxes',
-});
-const extraIcon4 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'email',
-});
-
-const extraIcon5 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'gift',
 });
 
 const userInfo = reactive({
