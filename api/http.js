@@ -25,6 +25,14 @@ export default function http(url, data = {}, method = 'GET') {
 						icon: 'none',
 					});
 					reject(res.data.msg);
+				} else {
+					// 业务错误（如 401/409），后端 data 里是 { message }
+					const message = (res.data.data && res.data.data.message) || '请求失败';
+					uni.showToast({
+						title: message,
+						icon: 'none',
+					});
+					reject(message);
 				}
 			}
 			},

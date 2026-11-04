@@ -12,7 +12,7 @@
             <view class="tit"> 注册/登录 </view>
           </template>
           <template v-else="!userInfo.nickName">
-            <image :src="userInfo.avatarUrl" mode="aspectFill"></image>
+            <image :src="userInfo.avatarUrl || '/static/tabbar/my.png'" mode="aspectFill"></image>
             <view class="tit">
               {{ userInfo.nickName }}
             </view>
@@ -101,10 +101,11 @@
 
 <script setup>
 import { ref, reactive } from 'vue';
-import { onLoad } from '@dcloudio/uni-app';
+import { onShow } from '@dcloudio/uni-app';
 import { login, getUserInfo, updateUserInfo } from '../../api/login/index.js';
 
-onLoad(async () => {
+// 用 onShow 而不是 onLoad：从登录页返回或切换 tab 时都能刷新登录态
+onShow(async () => {
   // 免登逻辑
   if (uni.getStorageSync('token') && !uni.getStorageSync('userInfo')) {
     const { avatarUrl, nickName } = await getUserInfo();
@@ -194,6 +195,11 @@ const changeName = (e) => {
 };
 
 const setFun = () => {
+  // #ifdef H5
+  // H5 无法使用微信登录，跳转到账号密码登录页
+  uni.navigateTo({ url: '/pages/login/index' });
+  return;
+  // #endif
   uni.showModal({
     title: '温馨提示',
     content: '亲，授权微信登录后才能正常使用小程序',
