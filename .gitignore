@@ -23,3 +23,8 @@ yarn-error.log*
 # 临时文件
 *.tmp
 *.temp
+# 导出的压缩包
+archives/
+
+# CodeGraph 本地索引
+.codegraph/

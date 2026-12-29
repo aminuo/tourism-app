@@ -4,7 +4,9 @@ let baseUrl = '';
 //mock模拟数据
 // baseUrl = 'https://m1.apifoxmock.com/m1/4728220-0-default/api'
 // 线上后端
-baseUrl = 'http://47.99.223.116:8081'
+// baseUrl = 'http://47.99.223.116:8081'
+// 本地后端
+baseUrl = 'http://localhost:8081'
 
 // 网络异常或非 200 响应时的最大重试次数
 const MAX_RETRY = 3;
