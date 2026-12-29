@@ -3,6 +3,7 @@
     <view class="like-list">
       <scenic-card v-for="(item, index) in linkList" :key="item.id || index" :item="item" />
     </view>
+    <up-empty v-if="linkList.length === 0" mode="favor" text="暂无收藏景点" margin-top="120"></up-empty>
   </view>
 </template>
 
