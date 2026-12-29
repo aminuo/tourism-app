@@ -13,7 +13,7 @@
     </view>
     <!-- 已登录但无收藏 -->
     <view v-else class="empty-prompt">
-      <text class="empty-text">暂无收藏内容</text>
+      <up-empty mode="favor" text="暂无收藏景点" margin-top="120"></up-empty>
     </view>
   </view>
 </template>

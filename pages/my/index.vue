@@ -3,10 +3,10 @@
     <view class="topBox">
       <view class="setbox">
         <view v-if="isLoggedIn()" class="icon-btn" @click="goToSettings">
-          <uni-icons type="gear" size="30" color="#fff"></uni-icons>
+          <u-icon name="setting" size="30" color="#fff"></u-icon>
         </view>
         <view class="icon-btn" @click="goToService">
-          <uni-icons type="chat" size="30" color="#fff"></uni-icons>
+          <u-icon name="chat" size="30" color="#fff"></u-icon>
         </view>
       </view>
       <view class="users" @click="setFun">
@@ -16,7 +16,7 @@
             <view class="tit"> 注册/登录 </view>
           </template>
           <template v-else="!userInfo.nickName">
-            <image :src="userInfo.avatarUrl" mode="aspectFill"></image>
+            <image :src="userInfo.avatarUrl || '/static/tabbar/my.png'" mode="aspectFill"></image>
             <view class="tit">
               {{ userInfo.nickName }}
             </view>
@@ -36,24 +36,10 @@
     </view>
     <view class="listBox">
       <view class="lists">
-        <uni-list>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon1"
-            showArrow
-            title="个人信息"
-            clickable
-            @click="goToMyInformation"
-          ></uni-list-item>
-          <uni-list-item
-            :show-extra-icon="true"
-            :extra-icon="extraIcon3"
-            showArrow
-            title="我的评价"
-            clickable
-            @click="goToMyComments"
-          ></uni-list-item>
-        </uni-list>
+        <u-cell-group>
+          <u-cell title="个人信息" icon="account" isLink clickable @click="goToMyInformation"></u-cell>
+          <u-cell title="我的评价" icon="star" isLink clickable @click="goToMyComments"></u-cell>
+        </u-cell-group>
       </view>
     </view>
     <up-popup closeable @close="close" :show="show" round="20">
@@ -77,7 +63,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue';
-import { onLoad } from '@dcloudio/uni-app';
+import { onShow } from '@dcloudio/uni-app';
 import { login, getUserInfo, updateUserInfo } from '../../api/login/index.js';
 import { getPreferenceStats } from '../../api/home/index.js';
 
@@ -89,7 +75,8 @@ const preferenceStats = reactive({
   tagCount: 0,
 });
 
-onLoad(async () => {
+// 用 onShow 而不是 onLoad：从登录页返回或切换 tab 时都能刷新登录态
+onShow(async () => {
   // 免登逻辑
   if (uni.getStorageSync('token') && !uni.getStorageSync('userInfo')) {
     const userData = await getUserInfo();
@@ -135,17 +122,6 @@ onLoad(async () => {
       console.error('获取偏好统计失败:', error);
     }
   }
-});
-
-const extraIcon1 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'auth',
-});
-const extraIcon3 = reactive({
-  color: '#666666',
-  size: '22',
-  type: 'chatboxes',
 });
 
 const userInfo = reactive({
@@ -206,6 +182,11 @@ const changeName = (e) => {
 };
 
 const setFun = () => {
+  // #ifdef H5
+  // H5 无法使用微信登录，跳转到账号密码登录页
+  uni.navigateTo({ url: '/pages/login/index' });
+  return;
+  // #endif
   uni.showModal({
     title: '温馨提示',
     content: '亲，授权微信登录后才能正常使用小程序',

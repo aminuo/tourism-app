@@ -7,9 +7,9 @@
           <text class="category-name" @click="handleCategoryClick(category, 1)">{{
             category.name
           }}</text>
-          <uni-icons
+          <u-icon
             v-if="category.children && category.children.length > 0"
-            :type="expandedCategories.includes(category.id) ? 'top' : 'bottom'"
+            :name="expandedCategories.includes(category.id) ? 'arrow-up' : 'arrow-down'"
             size="16"
             color="#999"
             @click="toggleCategory(category)"
@@ -35,9 +35,9 @@
               <text class="sub-category-name" @click="handleCategoryClick(subCategory, 2)">{{
                 subCategory.name
               }}</text>
-              <uni-icons
+              <u-icon
                 v-if="subCategory.children && subCategory.children.length > 0"
-                :type="expandedSubCategories.includes(subCategory.id) ? 'top' : 'bottom'"
+                :name="expandedSubCategories.includes(subCategory.id) ? 'arrow-up' : 'arrow-down'"
                 size="14"
                 color="#999"
                 @click="toggleSubCategory(subCategory)"

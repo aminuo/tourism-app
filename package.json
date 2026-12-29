@@ -4,6 +4,9 @@
   "description": "",
   "main": "main.js",
   "scripts": {
+    "dev:h5": "UNI_INPUT_DIR=$PWD uni",
+    "dev:mp-weixin": "UNI_INPUT_DIR=$PWD uni -p mp-weixin",
+    "build:h5": "UNI_INPUT_DIR=$PWD uni build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,10 +20,18 @@
     "uview-plus": "^3.4.12"
   },
   "devDependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030420261029002",
+    "@dcloudio/uni-components": "3.0.0-5030420261029002",
+    "@dcloudio/uni-h5": "3.0.0-5030420261029002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030420261029002",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030420261029002",
     "eslint": "^10.0.3",
     "eslint-plugin-vue": "^10.8.0",
     "prettier": "^3.8.1",
     "sass": "^1.86.2",
-    "sass-loader": "^16.0.5"
+    "sass-loader": "^16.0.5",
+    "vite": "5.2.8",
+    "vue": "3.4.21",
+    "vue-eslint-parser": "^10.4.1"
   }
 }
